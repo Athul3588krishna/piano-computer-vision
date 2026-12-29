@@ -1,0 +1,322 @@
+.piano-section {
+  background: linear-gradient(180deg, rgba(16, 22, 34, 0.92), rgba(9, 12, 18, 0.96));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 14px 16px 18px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.piano-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.piano-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.piano-title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.piano-subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.piano-active-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-height: 26px;
+}
+
+.active-note-pill {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.16);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  color: #a5f3fc;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.25);
+  animation: notePop 0.14s ease-out;
+}
+
+@keyframes notePop {
+  from {
+    transform: scale(0.85);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.piano-scroll-container {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.piano-bed {
+  position: relative;
+  min-width: 720px;
+  width: 100%;
+  height: 196px;
+  background: #05070b;
+  border-radius: 12px;
+  padding: 8px 6px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.85);
+  user-select: none;
+  touch-action: none;
+}
+
+/* Red felt strip along top of keys */
+.piano-bed::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  right: 6px;
+  height: 4px;
+  background: linear-gradient(90deg, #7f1d1d, #be123c, #7f1d1d);
+  border-radius: 2px;
+  z-index: 4;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.white-keys-layer {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  gap: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.piano-key {
+  border: none;
+  padding: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  transition: transform 0.06s ease, box-shadow 0.08s ease, background 0.08s ease;
+  outline: none;
+}
+
+/* White Keys */
+.piano-key.white {
+  flex: 1;
+  height: 100%;
+  border-radius: 0 0 7px 7px;
+  background: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 16%, #ffffff 78%, #cbd5e1 100%);
+  box-shadow:
+    inset 0 -6px 0 #94a3b8,
+    0 3px 6px rgba(0, 0, 0, 0.45);
+  color: #334155;
+  padding-bottom: 10px;
+}
+
+.piano-key.white:hover {
+  background: linear-gradient(180deg, #f1f5f9 0%, #ffffff 80%, #bae6fd 100%);
+}
+
+.piano-key.white.in-scale::after {
+  content: '';
+  position: absolute;
+  bottom: 34px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(14, 165, 233, 0.55);
+}
+
+.piano-key.white.guide-target {
+  background: linear-gradient(180deg, #ddd6fe 0%, #c4b5fd 60%, #a78bfa 100%);
+  box-shadow:
+    inset 0 -6px 0 #7c3aed,
+    0 0 18px rgba(167, 139, 250, 0.65);
+  color: #1e1b4b;
+}
+
+.piano-key.white.hovered:not(.pressed) {
+  background: linear-gradient(180deg, #ecfeff 0%, #cffafe 65%, #a5f3fc 100%);
+  box-shadow:
+    inset 0 -6px 0 #22d3ee,
+    0 0 14px rgba(34, 211, 238, 0.35);
+}
+
+.piano-key.white.pressed {
+  transform: translateY(3px);
+  background: linear-gradient(180deg, #22d3ee 0%, #06b6d4 72%, #0891b2 100%);
+  box-shadow:
+    inset 0 -2px 0 #0e7490,
+    0 0 24px rgba(34, 211, 238, 0.75);
+  color: #082f49;
+}
+
+.piano-key.white.pressed.left-hand {
+  background: linear-gradient(180deg, #c4b5fd 0%, #a78bfa 68%, #7c3aed 100%);
+  box-shadow:
+    inset 0 -2px 0 #5b21b6,
+    0 0 24px rgba(167, 139, 250, 0.75);
+  color: #1e1b4b;
+}
+
+/* Black Keys */
+.black-keys-layer {
+  position: absolute;
+  top: 8px;
+  left: 6px;
+  right: 6px;
+  height: 60%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.piano-key.black {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 4.55%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(180deg, #334155 0%, #0f172a 24%, #020617 88%, #1e293b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: none;
+  box-shadow:
+    inset 0 -5px 0 #020617,
+    0 5px 10px rgba(0, 0, 0, 0.75);
+  color: #94a3b8;
+  padding-bottom: 8px;
+}
+
+.piano-key.black:hover {
+  background: linear-gradient(180deg, #475569 0%, #1e293b 28%, #0f172a 100%);
+}
+
+.piano-key.black.in-scale::after {
+  content: '';
+  position: absolute;
+  bottom: 26px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.75);
+}
+
+.piano-key.black.guide-target {
+  background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 70%, #5b21b6 100%);
+  box-shadow:
+    inset 0 -4px 0 #4c1d95,
+    0 0 18px rgba(167, 139, 250, 0.8);
+  color: #f5f3ff;
+}
+
+.piano-key.black.hovered:not(.pressed) {
+  background: linear-gradient(180deg, #164e63 0%, #0e7490 72%, #083344 100%);
+  box-shadow:
+    inset 0 -4px 0 #06b6d4,
+    0 0 14px rgba(34, 211, 238, 0.5);
+  color: #ecfeff;
+}
+
+.piano-key.black.pressed {
+  transform: translateX(-50%) translateY(3px);
+  background: linear-gradient(180deg, #67e8f9 0%, #06b6d4 65%, #0e7490 100%);
+  box-shadow:
+    inset 0 -2px 0 #155e75,
+    0 0 22px rgba(34, 211, 238, 0.85);
+  color: #082f49;
+}
+
+.piano-key.black.pressed.left-hand {
+  background: linear-gradient(180deg, #ddd6fe 0%, #8b5cf6 65%, #6d28d9 100%);
+  box-shadow:
+    inset 0 -2px 0 #4c1d95,
+    0 0 22px rgba(167, 139, 250, 0.85);
+  color: #1e1b4b;
+}
+
+.key-note-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.piano-key.black .key-note-label {
+  font-size: 0.6rem;
+}
+
+.key-shortcut-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  opacity: 0.5;
+  margin-top: 3px;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.piano-key.pressed .key-shortcut-label {
+  opacity: 0.85;
+}
+
+.piano-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legend-dot.right {
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+}
+.legend-dot.left {
+  background: var(--accent-violet);
+  box-shadow: 0 0 8px var(--accent-violet);
+}
+.legend-dot.guide {
+  background: #8b5cf6;
+  border: 1px solid #ddd6fe;
+}
+.legend-dot.scale {
+  background: rgba(14, 165, 233, 0.65);
+}
